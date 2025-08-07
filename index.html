@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Metrix - Channel Analytics Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fab fa-youtube"></i>
+                <h1>YouTube Metrix</h1>
+            </div>
+            <p>Professional YouTube Channel Analytics Dashboard</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <div class="input-container">
+                    <label for="channel-input">Enter YouTube Channel URL or Username:</label>
+                    <div class="input-group">
+                        <input type="text" id="channel-input" placeholder="e.g., https://www.youtube.com/@Google or @Google">
+                        <button id="add-channel-btn"><i class="fas fa-plus"></i> Add Channel</button>
+                    </div>
+                    <div class="channel-limit">Channels: <span id="channel-count">0</span>/10</div>
+                </div>
+
+                <div class="channels-list">
+                    <h3>Added Channels</h3>
+                    <div id="channels-container" class="channels-container">
+                        <!-- Channels will be added here dynamically -->
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="fetch-data-btn" class="primary-btn"><i class="fas fa-sync-alt"></i> Fetch Data</button>
+                    <button id="clear-all-btn" class="secondary-btn"><i class="fas fa-trash"></i> Clear All</button>
+                </div>
+            </section>
+
+            <section class="results-section">
+                <div class="table-controls">
+                    <h2>Channel Analytics</h2>
+                    <div class="export-buttons">
+                        <button id="copy-btn" class="export-btn"><i class="fas fa-copy"></i> Copy</button>
+                        <button id="csv-btn" class="export-btn"><i class="fas fa-file-csv"></i> CSV</button>
+                        <button id="excel-btn" class="export-btn"><i class="fas fa-file-excel"></i> Excel</button>
+                        <button id="pdf-btn" class="export-btn"><i class="fas fa-file-pdf"></i> PDF</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="results-table">
+                        <thead>
+                            <tr>
+                                <th>Channel</th>
+                                <th>Subscribers</th>
+                                <th>Total Videos</th>
+                                <th>Total Views</th>
+                                <th>Avg. Views/Video</th>
+                                <th>Joined Date</th>
+                                <th>Country</th>
+                            </tr>
+                        </thead>
+                        <tbody id="results-body">
+                            <!-- Results will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Fetching channel data...</p>
+                </div>
+
+                <div id="no-data" class="no-data hidden">
+                    <i class="fas fa-chart-bar"></i>
+                    <p>No data to display. Add channels and fetch data to see analytics.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>YouTube Metrix &copy; 2023 | Professional YouTube Analytics Dashboard</p>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
